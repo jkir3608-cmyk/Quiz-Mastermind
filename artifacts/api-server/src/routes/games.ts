@@ -192,8 +192,8 @@ router.post("/games/:gameId/join", async (req, res) => {
     return;
   }
 
-  if (game.status !== "waiting") {
-    res.status(400).json({ message: "Game already started" });
+  if (game.status === "ended") {
+    res.status(400).json({ message: "Game has ended" });
     return;
   }
 

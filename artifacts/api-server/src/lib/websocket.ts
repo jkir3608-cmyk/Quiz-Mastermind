@@ -262,11 +262,11 @@ function pickChestReward(scale: number): RewardDef {
     ];
     // total = 100
   } else if (scale === 3) {
-    // Higher 2x/3x, 10% steal chance
+    // Higher 2x/3x, 13% steal chance
     pool = [
-      { type: "flat",         coins: 5,   label: "+5 Coins",   weight: 3 },
-      { type: "flat",         coins: 10,  label: "+10 Coins",  weight: 12 },
-      { type: "flat",         coins: 30,  label: "+30 Coins",  weight: 17 },
+      { type: "flat",         coins: 5,   label: "+5 Coins",   weight: 2 },
+      { type: "flat",         coins: 10,  label: "+10 Coins",  weight: 10 },
+      { type: "flat",         coins: 30,  label: "+30 Coins",  weight: 14 },
       { type: "flat",         coins: 60,  label: "+60 Coins",  weight: 11 },
       { type: "flat",         coins: 120, label: "+120 Coins", weight: 5 },
       { type: "flat",         coins: 200, label: "+200 Coins", weight: 3 },
@@ -274,16 +274,16 @@ function pickChestReward(scale: number): RewardDef {
       { type: "percent-loss", coins: 0, multiplier: 0.7, label: "Lose 30%", weight: 6 },
       { type: "percent-loss", coins: 0, multiplier: 0.4, label: "Lose 60%", weight: 4 },
       { type: "double",       coins: 0, multiplier: 2, label: "2× Your Coins!",  weight: 14 },
-      { type: "triple",       coins: 0, multiplier: 3, label: "3× Your Coins!",  weight: 8 },
-      { type: "steal",        coins: 0, label: "🦹 Steal 30% from a player!", weight: 10 },
+      { type: "triple",       coins: 0, multiplier: 3, label: "3× Your Coins!",  weight: 11 },
+      { type: "steal",        coins: 0, label: "🦹 Steal 30% from a player!", weight: 13 },
     ];
     // total = 100
   } else if (scale === 4) {
     // High variance — big multipliers, big risks, steal
     pool = [
-      { type: "flat",         coins: 20,  label: "+20 Coins",  weight: 5 },
-      { type: "flat",         coins: 30,  label: "+30 Coins",  weight: 7 },
-      { type: "flat",         coins: 60,  label: "+60 Coins",  weight: 7 },
+      { type: "flat",         coins: 20,  label: "+20 Coins",  weight: 3 },
+      { type: "flat",         coins: 30,  label: "+30 Coins",  weight: 5 },
+      { type: "flat",         coins: 60,  label: "+60 Coins",  weight: 6 },
       { type: "flat",         coins: 120, label: "+120 Coins", weight: 5 },
       { type: "flat",         coins: 200, label: "+200 Coins", weight: 4 },
       { type: "flat-loss",    coins: -80, label: "−80 Coins",  weight: 4 },
@@ -291,16 +291,16 @@ function pickChestReward(scale: number): RewardDef {
       { type: "percent-loss", coins: 0, multiplier: 0.5, label: "Lose 50%", weight: 7 },
       { type: "percent-loss", coins: 0, multiplier: 0.3, label: "Lose 70%", weight: 5 },
       { type: "double",       coins: 0, multiplier: 2, label: "2× Your Coins!",  weight: 15 },
-      { type: "triple",       coins: 0, multiplier: 3, label: "3× Your Coins!",  weight: 11 },
+      { type: "triple",       coins: 0, multiplier: 3, label: "3× Your Coins!",  weight: 13 },
       { type: "quadruple",    coins: 0, multiplier: 4, label: "4× Your Coins!!", weight: 7 },
-      { type: "steal",        coins: 0, label: "🦹 Steal 30% from a player!", weight: 10 },
+      { type: "steal",        coins: 0, label: "🦹 Steal 30% from a player!", weight: 13 },
     ];
     // total = 95 — proportional weighting
   } else {
     // scale === 5 — pure chaos
     pool = [
-      { type: "flat",         coins: 5,   label: "+5 Coins (really?)",         weight: 6 },
-      { type: "flat",         coins: 50,  label: "+50 Coins",                  weight: 8 },
+      { type: "flat",         coins: 5,   label: "+5 Coins (really?)",         weight: 4 },
+      { type: "flat",         coins: 50,  label: "+50 Coins",                  weight: 6 },
       { type: "flat",         coins: 150, label: "+150 Coins",                 weight: 5 },
       { type: "jackpot",      coins: 300, label: "🎰 JACKPOT! +300!",          weight: 4 },
       { type: "jackpot-mega", coins: 500, label: "💎 MEGA JACKPOT! +500!!",    weight: 1 },
@@ -308,12 +308,12 @@ function pickChestReward(scale: number): RewardDef {
       { type: "percent-loss", coins: 0, multiplier: 0.3, label: "Lose 70%",    weight: 6 },
       { type: "percent-loss", coins: 0, multiplier: 0.1, label: "Lose 90%",    weight: 5 },
       { type: "bust",         coins: 0, multiplier: 0, label: "💀 BUST! Lose Everything!", weight: 5 },
-      { type: "flat-loss",    coins: -100, label: "−100 Coins",                weight: 5 },
+      { type: "flat-loss",    coins: -100, label: "−100 Coins",                weight: 4 },
       { type: "double",       coins: 0, multiplier: 2, label: "2× Your Coins!",    weight: 12 },
-      { type: "triple",       coins: 0, multiplier: 3, label: "3× Your Coins!",    weight: 9 },
+      { type: "triple",       coins: 0, multiplier: 3, label: "3× Your Coins!",    weight: 11 },
       { type: "quadruple",    coins: 0, multiplier: 4, label: "4× Your Coins!!",   weight: 6 },
       { type: "fivex",        coins: 0, multiplier: 5, label: "5× YOUR COINS!!!", weight: 4 },
-      { type: "steal",        coins: 0, label: "🦹 Steal 30% from a player!",      weight: 10 },
+      { type: "steal",        coins: 0, label: "🦹 Steal 30% from a player!",      weight: 13 },
     ];
     // total = 95 — proportional weighting
   }

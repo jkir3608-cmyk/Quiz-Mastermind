@@ -26,6 +26,13 @@ const RANK_STYLES = [
   "bg-amber-600 text-white",
 ];
 
+const MUSIC_TRACKS = [
+  { label: "🎮 Hype",    url: "https://assets.mixkit.co/music/preview/mixkit-game-show-suspense-waiting-667.mp3" },
+  { label: "🎵 Chill",   url: "https://assets.mixkit.co/music/preview/mixkit-fun-and-cheerful-668.mp3" },
+  { label: "⚡ Epic",    url: "https://assets.mixkit.co/music/preview/mixkit-hip-hop-02-738.mp3" },
+  { label: "🌟 Classic", url: "https://assets.mixkit.co/music/preview/mixkit-game-blood-sport-461.mp3" },
+];
+
 export default function HostGame() {
   const { isLoading: authLoading } = useRequireAuth();
   const params = useParams();
@@ -54,6 +61,11 @@ export default function HostGame() {
   const [activePopups, setActivePopups] = useState<PopupData[]>([]);
 
   const localTimerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const musicVolumeRef = useRef(0.5);
+  const [musicPlaying, setMusicPlaying] = useState(false);
+  const [musicTrackIdx, setMusicTrackIdx] = useState(0);
+  const [musicVolume, setMusicVolume] = useState(0.5);
 
   useEffect(() => {
     if (initialPlayers && liveLeaderboard.length === 0) {
@@ -138,6 +150,31 @@ export default function HostGame() {
     toast({ title: `Timer set to ${formatTime(secs)}` });
     setNewTimerSeconds("");
   };
+
+  const playTrack = (idx: number) => {
+    if (audioRef.current) { audioRef.current.pause(); audioRef.current = null; }
+    const audio = new Audio(MUSIC_TRACKS[idx].url);
+    audio.loop = true;
+    audio.volume = musicVolumeRef.current;
+    audioRef.current = audio;
+    audio.play()
+      .then(() => setMusicPlaying(true))
+      .catch(() => toast({ title: "⚠ Could not load music track", variant: "destructive" }));
+  };
+
+  const stopMusic = () => {
+    audioRef.current?.pause();
+    audioRef.current = null;
+    setMusicPlaying(false);
+  };
+
+  const handleMusicVolume = (v: number) => {
+    musicVolumeRef.current = v;
+    setMusicVolume(v);
+    if (audioRef.current) audioRef.current.volume = v;
+  };
+
+  useEffect(() => () => { audioRef.current?.pause(); audioRef.current = null; }, []);
 
   const timerColor =
     timeRemaining === null
@@ -255,6 +292,47 @@ export default function HostGame() {
                           {formatTime(s)}
                         </button>
                       ))}
+                    </div>
+                  </div>
+
+                  {/* Soundtrack */}
+                  <div className="space-y-3">
+                    <p className="text-sm font-bold text-muted-foreground uppercase tracking-widest">🎵 Soundtrack</p>
+                    <div className="grid grid-cols-2 gap-1.5">
+                      {MUSIC_TRACKS.map((t, i) => (
+                        <button
+                          key={i}
+                          type="button"
+                          onClick={() => { setMusicTrackIdx(i); if (musicPlaying) playTrack(i); }}
+                          className={`px-3 py-2 rounded-lg text-sm border transition-all text-left ${
+                            musicTrackIdx === i ? "border-primary bg-primary/20 text-primary font-bold" : "border-border hover:border-primary/50"
+                          }`}
+                        >
+                          {t.label}
+                        </button>
+                      ))}
+                    </div>
+                    <div className="flex gap-2">
+                      <Button
+                        size="sm"
+                        className="flex-1"
+                        variant={musicPlaying ? "outline" : "default"}
+                        onClick={() => musicPlaying ? stopMusic() : playTrack(musicTrackIdx)}
+                      >
+                        {musicPlaying ? "⏸ Pause" : "▶ Play"}
+                      </Button>
+                      {musicPlaying && (
+                        <Button size="sm" variant="outline" onClick={stopMusic} className="px-3">⏹</Button>
+                      )}
+                    </div>
+                    <div className="space-y-1">
+                      <p className="text-xs text-muted-foreground">Volume: {Math.round(musicVolume * 100)}%</p>
+                      <input
+                        type="range" min="0" max="1" step="0.05"
+                        value={musicVolume}
+                        onChange={(e) => handleMusicVolume(parseFloat(e.target.value))}
+                        className="w-full accent-primary"
+                      />
                     </div>
                   </div>
                 </div>

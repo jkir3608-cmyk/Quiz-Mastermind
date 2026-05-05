@@ -151,8 +151,8 @@ export default function JoinGame() {
       const res = await fetch(`/api/games/code/${data.code}`);
       if (!res.ok) throw new Error("Game not found");
       const game = await res.json();
-      if (game.status !== "waiting") {
-        toast({ title: "Game already in progress or ended", variant: "destructive" });
+      if (game.status === "ended") {
+        toast({ title: "Game has already ended", variant: "destructive" });
         return;
       }
       setGameId(game.id);
