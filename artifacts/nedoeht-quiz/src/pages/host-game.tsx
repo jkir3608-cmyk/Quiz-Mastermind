@@ -219,6 +219,41 @@ export default function HostGame() {
         popups={activePopups}
         onAutoDismiss={(id) => setActivePopups(prev => prev.filter(p => p.id !== id))}
       />
+
+      {/* Floating music panel — bottom-left corner */}
+      <div className="fixed bottom-4 left-4 z-50 bg-card border border-border rounded-2xl shadow-xl p-3 w-52 space-y-2">
+        <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">🎵 Music</p>
+        <div className="space-y-1">
+          {MUSIC_TRACKS.map((t, i) => (
+            <button
+              key={i}
+              type="button"
+              onClick={() => { setMusicTrackIdx(i); playTrack(i); }}
+              className={`w-full text-left px-2 py-1 rounded-lg text-xs transition-all ${
+                musicTrackIdx === i && musicPlaying
+                  ? "bg-primary text-primary-foreground font-bold"
+                  : "hover:bg-muted text-muted-foreground hover:text-foreground"
+              }`}
+            >
+              {musicTrackIdx === i && musicPlaying ? "▶ " : ""}{t.label}
+            </button>
+          ))}
+        </div>
+        <div className="flex gap-2 items-center pt-1 border-t border-border">
+          <button
+            type="button"
+            onClick={() => musicPlaying ? stopMusic() : playTrack(musicTrackIdx)}
+            className="w-7 h-7 rounded-full bg-primary text-primary-foreground flex items-center justify-center text-xs hover:bg-primary/80 transition-colors shrink-0"
+          >{musicPlaying ? "⏸" : "▶"}</button>
+          <input
+            type="range" min="0" max="1" step="0.05"
+            value={musicVolume}
+            onChange={(e) => handleMusicVolume(parseFloat(e.target.value))}
+            className="flex-1 accent-primary"
+          />
+        </div>
+      </div>
+
       {/* Header */}
       <div className="bg-card border-b px-6 py-3 flex justify-between items-center shrink-0">
         <div>
@@ -234,45 +269,6 @@ export default function HostGame() {
         </div>
 
         <div className="flex gap-3 items-center">
-          {/* Inline music bar */}
-          <div className="flex items-center gap-2 bg-muted/60 border border-border rounded-xl px-3 py-1.5">
-            <div className="flex gap-1">
-              <button
-                type="button"
-                onClick={() => {
-                  const prev = (musicTrackIdx - 1 + MUSIC_TRACKS.length) % MUSIC_TRACKS.length;
-                  setMusicTrackIdx(prev);
-                  if (musicPlaying) playTrack(prev);
-                }}
-                className="w-6 h-6 rounded hover:bg-muted text-muted-foreground hover:text-foreground transition-colors text-sm flex items-center justify-center"
-                title="Previous track"
-              >‹</button>
-              <button
-                type="button"
-                onClick={() => {
-                  const next = (musicTrackIdx + 1) % MUSIC_TRACKS.length;
-                  setMusicTrackIdx(next);
-                  if (musicPlaying) playTrack(next);
-                }}
-                className="w-6 h-6 rounded hover:bg-muted text-muted-foreground hover:text-foreground transition-colors text-sm flex items-center justify-center"
-                title="Next track"
-              >›</button>
-            </div>
-            <span className="text-xs text-muted-foreground min-w-[110px] truncate">{MUSIC_TRACKS[musicTrackIdx].label}</span>
-            <button
-              type="button"
-              onClick={() => musicPlaying ? stopMusic() : playTrack(musicTrackIdx)}
-              className="w-7 h-7 rounded-full bg-primary text-primary-foreground flex items-center justify-center text-xs hover:bg-primary/80 transition-colors shrink-0"
-            >{musicPlaying ? "⏸" : "▶"}</button>
-            <input
-              type="range" min="0" max="1" step="0.05"
-              value={musicVolume}
-              onChange={(e) => handleMusicVolume(parseFloat(e.target.value))}
-              className="w-16 accent-primary"
-              title={`Volume ${Math.round(musicVolume * 100)}%`}
-            />
-          </div>
-
           <div className={`text-center ${timerColor}`}>
             <div className="text-3xl font-black font-mono tabular-nums">
               {timeRemaining !== null ? formatTime(timeRemaining) : "––:––"}
