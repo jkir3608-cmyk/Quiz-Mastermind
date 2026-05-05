@@ -27,10 +27,11 @@ const RANK_STYLES = [
 ];
 
 const MUSIC_TRACKS = [
-  { label: "🎮 Hype",    url: "https://assets.mixkit.co/music/preview/mixkit-game-show-suspense-waiting-667.mp3" },
-  { label: "🎵 Chill",   url: "https://assets.mixkit.co/music/preview/mixkit-fun-and-cheerful-668.mp3" },
-  { label: "⚡ Epic",    url: "https://assets.mixkit.co/music/preview/mixkit-hip-hop-02-738.mp3" },
-  { label: "🌟 Classic", url: "https://assets.mixkit.co/music/preview/mixkit-game-blood-sport-461.mp3" },
+  { label: "🏰 Tower Defense", url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" },
+  { label: "🐟 Fishing Frenzy", url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3" },
+  { label: "⚡ Gold Quest",     url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-7.mp3" },
+  { label: "🌊 Aquatic",        url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-9.mp3" },
+  { label: "🎲 Crazy Kingdom",  url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-13.mp3" },
 ];
 
 export default function HostGame() {
