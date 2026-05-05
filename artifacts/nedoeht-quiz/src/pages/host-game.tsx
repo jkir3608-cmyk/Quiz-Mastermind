@@ -338,12 +338,6 @@ export default function HostGame() {
                       {player.coinLabel ? player.coinLabel : player.coins}
                     </div>
                   </motion.div>
-                  {/* Pinned rank badge */}
-                  {player.pinnedRank != null && (
-                    <div className="text-xs bg-blue-500/20 text-blue-300 border border-blue-500/30 rounded px-1 font-bold shrink-0">
-                      📌{player.pinnedRank}
-                    </div>
-                  )}
                 </motion.div>
               ))}
             </AnimatePresence>

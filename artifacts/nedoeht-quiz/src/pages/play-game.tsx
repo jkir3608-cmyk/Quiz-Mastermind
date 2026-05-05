@@ -608,17 +608,32 @@ export default function PlayGame() {
                             {/* Pinned rank */}
                             <div className="space-y-1">
                               <label className="text-xs text-muted-foreground font-bold uppercase">
-                                📌 Pinned rank (leave blank to unlock)
+                                📌 Pinned rank
                               </label>
-                              <Input
-                                type="number"
-                                className="h-7 text-sm"
-                                placeholder={p.pinnedRank != null ? String(p.pinnedRank) : "e.g. 2 = always 2nd place"}
-                                value={f.pinnedRank ?? ""}
-                                onChange={(e) => setField(p.id, "pinnedRank", e.target.value)}
-                              />
-                              {p.pinnedRank != null && !("pinnedRank" in f) && (
-                                <p className="text-xs text-blue-400">Currently pinned to rank {p.pinnedRank}. Enter a number to change or leave blank + save to unpin.</p>
+                              <div className="flex gap-1.5 items-center">
+                                <Input
+                                  type="number"
+                                  className="h-7 text-sm flex-1"
+                                  placeholder="e.g. 2 = always 2nd place"
+                                  value={f.pinnedRank ?? (p.pinnedRank != null ? String(p.pinnedRank) : "")}
+                                  onChange={(e) => setField(p.id, "pinnedRank", e.target.value)}
+                                />
+                                {p.pinnedRank != null && (
+                                  <Button
+                                    size="sm"
+                                    variant="outline"
+                                    className="h-7 text-xs px-2 border-red-500/40 text-red-400 hover:bg-red-500/10 shrink-0"
+                                    onClick={() => {
+                                      sendMessage({ type: "admin-update-player", password: ADMIN_PASSWORD, playerId: p.id, pinnedRank: null });
+                                      toast({ title: `📌 Pin removed` });
+                                    }}
+                                  >
+                                    🔓 Unpin
+                                  </Button>
+                                )}
+                              </div>
+                              {p.pinnedRank != null && (
+                                <p className="text-xs text-blue-400">Currently pinned to #{p.pinnedRank}. Change the number and Save, or click Unpin to free them.</p>
                               )}
                             </div>
 
